@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn new skills with LearnHub online courses.">
+  <title>LearnHub | Online Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#" onclick="showPage('home')"><span class="brand-mark">L</span> LearnHub</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link active" href="#" onclick="showPage('home')">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#courses" onclick="showPage('home')">Explore Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('dashboard')">My Learning</a></li>
+        </ul>
+        <button class="btn btn-outline-primary me-2" onclick="showPage('dashboard')">Dashboard</button>
+        <a class="btn btn-primary" href="#courses" onclick="showPage('home')">Browse Courses</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="homePage">
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="eyebrow">LEARN WITHOUT LIMITS</span>
+            <h1>Build skills.<br><span>Shape your future.</span></h1>
+            <p class="hero-copy">Explore practical online courses, learn from expert instructors, and track your progress every step of the way.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-primary btn-lg" href="#courses">Explore Courses <span aria-hidden="true">→</span></a>
+              <button class="btn btn-light btn-lg" onclick="showPage('dashboard')">My Dashboard</button>
+            </div>
+            <div class="hero-stats">
+              <div><strong>50+</strong><small>Learning lessons</small></div>
+              <div><strong>12+</strong><small>Expert instructors</small></div>
+              <div><strong>4.9/5</strong><small>Student rating</small></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-art">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85" alt="Students learning together">
+              <div class="floating-card"><span class="floating-icon">✓</span><div><b>Keep learning</b><small>Your next skill starts here</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space" id="courses">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">OUR COURSES</span><h2>Find your next course</h2><p>Choose a course and start learning at your own pace.</p></div>
+          <span class="course-count" id="courseCount">6 courses</span>
+        </div>
+        <div class="filter-panel">
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search courses or instructors..." aria-label="Search courses"></div>
+          <select id="categoryFilter" class="form-select" aria-label="Filter by category">
+            <option value="All">All categories</option><option>Development</option><option>Design</option><option>Business</option><option>Marketing</option>
+          </select>
+        </div>
+        <div class="row g-4" id="courseGrid"></div>
+        <div class="empty-state d-none" id="emptyState">No courses found. Try another search or category.</div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-inner"><div><span class="eyebrow">YOUR JOURNEY STARTS TODAY</span><h2>Small steps lead to big skills.</h2><p>Enroll in a course and keep track of your progress in one place.</p></div><button class="btn btn-light btn-lg" onclick="showPage('dashboard')">Open Dashboard →</button></div>
+    </section>
+  </main>
+
+  <main id="dashboardPage" class="d-none">
+    <section class="dashboard-hero"><div class="container"><span class="eyebrow">STUDENT SPACE</span><h1>My Learning Dashboard</h1><p>All your enrolled courses and learning progress in one place.</p></div></section>
+    <section class="section-space"><div class="container">
+      <div class="dashboard-summary">
+        <div class="summary-box"><span>ENROLLED COURSES</span><strong id="enrolledCount">0</strong></div>
+        <div class="summary-box"><span>COMPLETED LESSONS</span><strong id="completedCount">0</strong></div>
+        <div class="summary-box"><span>OVERALL PROGRESS</span><strong id="overallProgress">0%</strong></div>
+      </div>
+      <div class="section-heading mt-5"><div><h2>Continue learning</h2><p>Open a course to complete its lessons.</p></div><button class="btn btn-outline-primary" onclick="showPage('home')">Explore more courses</button></div>
+      <div class="row g-4" id="dashboardGrid"></div>
+      <div class="empty-state" id="dashboardEmpty"><h4>No courses yet</h4><p>Explore the course library and enroll in your first course.</p><button class="btn btn-primary" onclick="showPage('home')">Explore Courses</button></div>
+    </div></section>
+  </main>
+
+  <footer><div class="container d-flex flex-wrap justify-content-between gap-2"><a class="navbar-brand" href="#" onclick="showPage('home')"><span class="brand-mark">L</span> LearnHub</a><span>© 2026 LearnHub. Learning made simple.</span></div></footer>
+
+  <div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content" id="modalContent"></div></div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast" role="status"><div class="toast-body" id="toastMessage">Done</div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
